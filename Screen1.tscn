@@ -1,0 +1,87 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://exile_player.cs" id="1_player"]
+[ext_resource type="Script" path="res://trigger_prop.cs" id="2_trigger"]
+[ext_resource type="Script" path="res://dialog_ui.cs" id="3_dialog"]
+[ext_resource type="Script" path="res://CompanionState.cs" id="4_state"]
+[ext_resource type="Script" path="res://SentientShadow.cs" id="5_shadow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_player"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_trigger"]
+radius = 32.0
+
+[node name="Screen1" type="Node2D"]
+
+[node name="CompanionState" type="Node" parent="."]
+script = ExtResource("4_state")
+
+[node name="exile_player" type="CharacterBody2D" parent="."]
+position = Vector2(200, 300)
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exile_player"]
+shape = SubResource("CircleShape2D_player")
+
+[node name="SentientShadow" type="Node2D" parent="."]
+script = ExtResource("5_shadow")
+PlayerPath = NodePath("../exile_player")
+
+[node name="wanderer_node" type="Area2D" parent="."]
+position = Vector2(400, 200)
+script = ExtResource("2_trigger")
+TargetNodeId = "wanderer"
+Description = "An injured local traveler begs for supplies."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wanderer_node"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="chest_node" type="Area2D" parent="."]
+position = Vector2(700, 150)
+script = ExtResource("2_trigger")
+TargetNodeId = "chest"
+Description = "A wealthy trade wagon has broken down. Do you share tools or claim their cargo?"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chest_node"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="dummy_node" type="Area2D" parent="."]
+position = Vector2(500, 350)
+script = ExtResource("2_trigger")
+TargetNodeId = "dummy"
+Description = "A training dummy. Your companion draws their blade, eager to test your skill."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dummy_node"]
+shape = SubResource("CircleShape2D_trigger")
+
+[node name="dialog_ui" type="CanvasLayer" parent="."]
+script = ExtResource("3_dialog")
+
+[node name="Panel" type="Panel" parent="dialog_ui"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -150.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="dialog_ui/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "Interact payload dialogue will go here..."
+
+[node name="HBoxContainer" type="HBoxContainer" parent="dialog_ui/Panel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
